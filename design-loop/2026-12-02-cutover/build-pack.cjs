@@ -127,6 +127,8 @@ function build({ hero }) {
   let h = LIVE.header, f = LIVE.footer, css = LIVE.css;
   h = applyPanels(h);
   if (hero) h = swap(h, '<div class="dl-cover dl-reveal">', HERO_HTML + '<div class="dl-cover dl-reveal">');
+  // Jared 2026-12-02: the Proof section button names who runs the demo.
+  h = swap(h, '<div class="dl-proof__actions"><a class="dl-btn" href="https://bookings.delphi-me.com/4937208000000036014" data-bookings-open>Schedule a demo</a>', '<div class="dl-proof__actions"><a class="dl-btn" href="https://bookings.delphi-me.com/4937208000000036014" data-bookings-open>Schedule a demo with Dr. Chapman</a>', 'Proof Schedule button');
 
   // Header: the trailing SalesIQ control, SalesIQ widget and Klenty scripts move to the top of
   // Footer Code (same order, still before any of our page scripts run) to make room.
