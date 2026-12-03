@@ -1,0 +1,6 @@
+Built 2026-12-03T00:36:41.763Z from live pack 99ee710
+Header Code  43179 / 44900  (live 44873)
+Footer Code  27184 / 44900  (live 44887)
+Custom CSS   143664  (live 140257)
+dl28-site-v6.js  23836  (upload to Zoho Files; Footer Code loads it from /dl28-site-v6.js)
+Images: dl28-hero-teacher-k12.jpg, dl28-hero-teacher-he.jpg

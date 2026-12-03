@@ -3474,3 +3474,43 @@ iframe[title="YouTube preload"]{visibility:hidden}
 html[class*=dl-path-]:not(.dl-path-eula):not(.dl-path-agree) .theme-content-area{display:none!important}
 .dl-home>section:not(:first-child){content-visibility:auto;contain-intrinsic-size:auto 900px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
+
+html:has(#dl-book-modal:not([inert])) #zs-fl-tip{display:none!important}
+
+/* Redesign 2026-12: selector panels */
+.dl-ps{background:var(--ps-bg);padding-top:clamp(3rem,7vw,5rem);transition:background-color 240ms ease-out}
+.dl-ps section{background:transparent!important}
+.dl-ps>section,.dl-ps__multi>section:first-child{padding-top:clamp(2rem,4vw,3rem)}
+.dl-ps>.dl-ps--in{animation:dlPsIn 320ms cubic-bezier(.22,1,.36,1) both}
+@keyframes dlPsIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.dl-ps__bar{display:flex;justify-content:center;position:sticky;top:calc(var(--dl-nav-h) + .75rem);z-index:50;pointer-events:none}
+.dl-ps__tabs{pointer-events:auto;display:inline-flex;gap:4px;padding:5px;background:#fff;border-radius:999px;box-shadow:0 0 0 1.5px rgba(43,47,126,.38),0 0 0 5px rgba(255,255,255,.55),0 12px 30px -6px rgba(29,33,88,.42)}
+.dl-ps__tabs button{appearance:none;border:0;background:transparent;font-family:var(--font-display);font-weight:600;font-size:1rem;color:var(--navy);padding:.7rem 1.35rem;border-radius:999px;cursor:pointer;transition:background-color 180ms ease-out,color 180ms ease-out}
+.dl-ps__tabs button:hover{color:var(--accent)}
+.dl-ps__tabs button[aria-selected="true"]{background:var(--navy);color:#fff}
+.dl-ps__tabs button:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.dl-ps [role="tabpanel"] .dl-eyebrow{display:none}
+/* Eyebrows are hidden in panels, so drop the eyebrow-height offsets that lined things up with the title */
+@media (min-width:960px){.dl-ps #product .dl-prod__media,.dl-ps section[aria-labelledby="cb-heading"] .dl-prod__shots{margin-top:0}.dl-ps .dl-proof__record{grid-row:1/-1}}
+.dl-ps [role="tabpanel"] .dl-reveal{opacity:1!important;transform:none!important}
+@media (max-width:900px){.dl-ps__bar{top:7.5rem}}
+@media (max-width:640px){.dl-ps__bar{top:5.25rem}.dl-ps__tabs{display:flex;width:100%}.dl-ps__tabs button{flex:1;padding:.65rem .4rem;font-size:.875rem;line-height:1.2}}
+@media (prefers-reduced-motion:reduce){.dl-ps{transition:none}.dl-ps>.dl-ps--in{animation:none}}
+.dl-ps #engagement{background:#f3e8d8!important}
+html.dl-path-he #t-fs{display:none}
+#customers{scroll-margin-top:0}
+.dl-logos__head .dl-h2{flex:1 1 18rem;min-width:0}
+#logos-heading .dl-h2__plain{display:block;margin-bottom:.22em}
+.dl-logos-section{padding-block:clamp(4rem,9vw,7rem)}
+.dl-logos__head{margin-bottom:clamp(2.25rem,4.5vw,3.5rem)}
+.dl-ps+.dl-close{padding-top:clamp(3.5rem,7vw,5.5rem)}
+#products{--ps-bg:#e3f3fb}#products[data-tab="cb"]{--ps-bg:#fbe7f2}#products[data-tab="eb"]{--ps-bg:#e3f4ea}
+#story{--ps-bg:#fde6d6}#story[data-tab="pr"]{--ps-bg:#e4e6fa}#story[data-tab="ed"]{--ps-bg:#efe3f8}
+#hidden{--ps-bg:#fcf0c4}#hidden[data-tab="hs"]{--ps-bg:#e7edd9}
+
+/* Redesign 2026-12: hero image (classroom photo; Higher Ed gets its own) */
+.hx-media{position:relative;width:min(100%,540px);margin:2.5rem auto 0;z-index:1}
+.hx-room{display:block;width:100%;height:auto;aspect-ratio:629/680;object-fit:cover;border-radius:24px;box-shadow:0 30px 60px -30px rgba(29,33,88,.55)}
+html.dl-path-he .hx-k12,html:not(.dl-path-he) .hx-he{display:none}
+@media (min-width:1100px){.hx-media{position:absolute;right:clamp(-2.75rem,calc((1280px - 100vw)/4),0px);top:clamp(.5rem,2vw,2rem);width:calc(min(42%,520px)*629/680/.9);margin:0}.dl-hero__lead{max-width:min(25.844em,52%)}}
+@media (max-width:640px){.hx-media{margin-top:2rem}}
