@@ -110,3 +110,11 @@ To make room, the pack moves:
 - Other pages: `?page=contact-us`, `?page=support`, and so on
 
 Probe result on the previews (2026-12-02): K-12 63 passed, Higher Ed 61, contact 51, support 44. The only misses are expected locally: the canonical tag (Zoho page settings add it) and Klenty (it only loads on real site paths). Checked by hand too: booking dialog and its audience tag, Solutions and phone menu links opening the right tab, sticky tab bar, Makeover toggle, no sideways scrolling at phone width, and panel layout within 1px of live.
+
+## Deployed 2026-12-02
+
+Published to www.delphi-me.com from commit `b5565f8` (Claude, at Jared's request, through Zoho Sites in Jared's Chrome).
+- Zoho Files: `dl28-site-v6.js` (served as `text/javascript`), `dl28-hero-teacher-k12.jpg`, `dl28-hero-teacher-he.jpg`.
+- Custom CSS, Header Code and Footer Code saved and read back exactly; the code replaced matched `99ee710` exactly, so rolling back means pasting `zoho-sites/dist/` from `99ee710` and publishing.
+- Probe on live: `/` 66 passed, `/highered` 64, `/contact-us` 54, `/support` 46 (Klenty skipped there by design). Legal pages, both thank-you pages, booking UTM and audience tags (clean session), phone menu into a tab, and no sideways scrolling all checked.
+- Seen in the console: Zoho's own theme `header.js` throws on scroll (it can't find the hidden theme header). Our code doesn't touch it, and nothing on the page is affected. Not checked whether it also happened before the cutover.
